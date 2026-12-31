@@ -1,0 +1,184 @@
+
+/* ==================================
+   ROMANTIC FIREWORKS FESTIVAL 2027
+================================== */
+
+.firework-scene {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 500px;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: radial-gradient(
+    ellipse at bottom,
+    #49254e 0%,
+    #211633 35%,
+    #101127 65%,
+    #080b20 100%
+  );
+
+  color: white;
+}
+
+/* Canvas pháo hoa */
+
+.firework-canvas {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+
+  cursor: grab;
+  z-index: 1;
+}
+
+/* Tiêu đề */
+
+.firework-heading {
+  position: absolute;
+  top: 6%;
+  left: 0;
+
+  width: 100%;
+  padding: 0 20px;
+
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.firework-eyebrow {
+  margin-bottom: 15px;
+
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #e5acd5;
+}
+
+.firework-heading h1 {
+  margin: 0;
+
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(40px, 7vw, 80px);
+  font-weight: 700;
+
+  color: #ffdbed;
+
+  text-shadow:
+    0 0 15px rgba(255, 166, 215, 0.5);
+}
+
+.firework-heading h2 {
+  margin: 5px 0 0;
+
+  font-size: clamp(65px, 11vw, 130px);
+  font-weight: 700;
+  letter-spacing: 8px;
+  line-height: 1.1;
+
+  color: #ffe1ef;
+
+  text-shadow:
+    0 0 20px #ef83bb,
+    0 0 45px rgba(239, 131, 187, 0.4);
+}
+
+/* Hướng dẫn và nút tiếp tục */
+
+.firework-controls {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+
+  padding: 0 15px;
+
+  pointer-events: none;
+  z-index: 3;
+}
+
+.firework-instruction {
+  font-size: 12px;
+  color: #f6cbe4;
+  text-align: center;
+}
+
+.firework-next-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 12px 25px;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  color: #ffe1ef;
+  font-size: 13px;
+
+  cursor: pointer;
+  pointer-events: auto;
+
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.firework-next-button:hover {
+  background: rgba(255, 166, 215, 0.2);
+
+  box-shadow:
+    0 0 20px rgba(255, 166, 215, 0.2);
+}
+
+/* ==================================
+   RESPONSIVE MOBILE
+================================== */
+
+@media (max-width: 768px) {
+  .firework-heading {
+    top: 7%;
+  }
+
+  .firework-eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .firework-heading h1 {
+    font-size: clamp(38px, 9vw, 60px);
+  }
+
+  .firework-heading h2 {
+    font-size: clamp(65px, 17vw, 90px);
+    letter-spacing: 5px;
+  }
+
+  .firework-instruction {
+    font-size: 11px;
+  }
+
+  .firework-controls {
+    bottom: 18px;
+    gap: 12px;
+  }
+}
